@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Snikhitha | Web Development Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #ffffff;
+            color: #171717;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 0;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #777;
+        }
+
+        .hero {
+            padding: 110px 0 90px;
+            background: linear-gradient(
+                135deg, #ffffff, #f0f0f0
+            );
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 7vw, 78px);
+            line-height: 1.1;
+            letter-spacing: -3px;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: clamp(20px, 3vw, 30px);
+            font-weight: 400;
+            color: #555;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: #555;
+            font-size: 17px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 7px;
+            font-weight: 600;
+            border: 1px solid #171717;
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: #171717;
+            color: white;
+        }
+
+        .secondary {
+            background: white;
+            color: #171717;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 70px 0;
+            scroll-margin-top: 100px;
+        }
+
+        .light {
+            background: #f7f7f7;
+        }
+
+        .section-title {
+            font-size: 34px;
+            letter-spacing: -1px;
+            margin-bottom: 22px;
+        }
+
+        .description {
+            color: #555;
+            max-width: 800px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            border: 1px solid #d6d6d6;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 14px;
+            padding: 28px;
+            background: white;
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px #0000000d;
+        }
+
+        .card h3 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #555;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 12px;
+            background: #eee;
+            border-radius: 20px;
+            padding: 5px 12px;
+            margin: 4px 3px 4px 0;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .status {
+            font-size: 13px;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .contact {
+            background: #171717;
+            color: #fff;
+        }
+
+        .contact p {
+            color: #ddd;
+            margin-bottom: 12px;
+        }
+
+        .contact a {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #101010;
+            color: #ccc;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            .nav-links {
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+
+            section {
+                padding: 45px 0;
+            }
+
+            h1 {
+                letter-spacing: -1.5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+        <a class="logo" href="#home">Snikhitha.</a>
+
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="eyebrow">
+                Web Development Portfolio
+            </div>
+
+            <h1>Snikhitha</h1>
+
+            <h2>Web Developer & Computer Science Student</h2>
+
+            <p>
+                I build responsive, user-friendly websites
+                with a focus on clean design, functionality
+                and professional presentation. I am actively
+                developing my skills in web technologies
+                and seeking internship opportunities.
+            </p>
+
+            <div class="buttons">
+                <a class="btn primary" href="#projects">
+                    View Projects
+                </a>
+
+                <a class="btn secondary" href="#contact">
+                    Contact Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="eyebrow">Introduction</div>
+
+            <h2 class="section-title">About Me</h2>
+
+            <p class="description">
+                I am a B.Sc. Computer System and Design
+                student at PSG College of Technology,
+                Coimbatore. I have practical experience
+                developing websites using HTML, CSS and
+                JavaScript. I enjoy transforming business
+                requirements into responsive digital
+                experiences and learning new technologies.
+            </p>
+        </div>
+    </section>
+
+    <section class="light" id="skills">
+        <div class="container">
+            <div class="eyebrow">Technical Knowledge</div>
+
+            <h2 class="section-title">Skills</h2>
+
+            <div class="skills">
+                <span class="skill">HTML5</span>
+                <span class="skill">CSS3</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">Responsive Design</span>
+                <span class="skill">C</span>
+                <span class="skill">C++</span>
+                <span class="skill">Java</span>
+                <span class="skill">Python</span>
+                <span class="skill">Adobe Photoshop</span>
+                <span class="skill">VS Code</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <div class="eyebrow">Selected Work</div>
+
+            <h2 class="section-title">Featured Projects</h2>
+
+            <div class="projects">
+
+                <article class="card">
+                    <h3>Raavanan Naturopathy Hospital</h3>
+
+                    <p>
+                        A professional healthcare website
+                        designed to present treatments,
+                        hospital information and appointment
+                        enquiries through a responsive
+                        and visually engaging interface.
+                    </p>
+
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Healthcare</span>
+
+                    <br>
+
+                    <a class="project-link"
+                       href="https://raavananmaruthuvam.com"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visit Website &rarr;
+                    </a>
+                </article>
+
+                <article class="card">
+                    <h3>Maansree Exports</h3>
+
+                    <p>
+                        An export business website featuring
+                        product categories, a searchable
+                        catalogue and an enquiry cart
+                        designed for international buyers.
+                    </p>
+
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Catalogue</span>
+
+                    <div class="status">
+                        Project status: In development
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="light">
+        <div class="container">
+            <div class="eyebrow">Academic Background</div>
+
+            <h2 class="section-title">Education</h2>
+
+            <h3>B.Sc. Computer System and Design</h3>
+
+            <p class="description">
+                PSG College of Technology<br>
+                Coimbatore, Tamil Nadu, India<br>
+                Currently pursuing
+            </p>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="eyebrow" style="color:#bbb">
+                Get in Touch
+            </div>
+
+            <h2 class="section-title">Contact Me</h2>
+
+            <p>
+                Open to web development internships
+                and project opportunities.
+            </p>
+
+            <p>
+                Email:
+                <a href="mailto:snikhithasmirthiksha@gmail.com">
+                    snikhithasmirthiksha@gmail.com
+                </a>
+            </p>
+
+            <p>
+                GitHub:
+                <a href="https://github.com/snikhithasmirthiksha"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    github.com/snikhithasmirthiksha
+                </a>
+            </p>
+
+            <p>Location: Tamil Nadu, India</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    &copy; 2026 Snikhitha | Web Development Portfolio
+</footer>
+
+</body>
+</html>
